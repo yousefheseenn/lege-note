@@ -1,0 +1,80 @@
+{
+ "file": "poly_chords_100.wav",
+ "bpm": 100,
+ "notes": [
+  {
+   "start": 0.0,
+   "dur": 0.51,
+   "midi": 60,
+   "name": "C4"
+  },
+  {
+   "start": 0.0,
+   "dur": 0.51,
+   "midi": 64,
+   "name": "E4"
+  },
+  {
+   "start": 0.0,
+   "dur": 0.51,
+   "midi": 67,
+   "name": "G4"
+  },
+  {
+   "start": 0.6,
+   "dur": 0.51,
+   "midi": 69,
+   "name": "A4"
+  },
+  {
+   "start": 0.6,
+   "dur": 0.51,
+   "midi": 72,
+   "name": "C5"
+  },
+  {
+   "start": 0.6,
+   "dur": 0.51,
+   "midi": 65,
+   "name": "F4"
+  },
+  {
+   "start": 1.2,
+   "dur": 0.51,
+   "midi": 71,
+   "name": "B4"
+  },
+  {
+   "start": 1.2,
+   "dur": 0.51,
+   "midi": 74,
+   "name": "D5"
+  },
+  {
+   "start": 1.2,
+   "dur": 0.51,
+   "midi": 67,
+   "name": "G4"
+  },
+  {
+   "start": 1.8,
+   "dur": 0.51,
+   "midi": 60,
+   "name": "C4"
+  },
+  {
+   "start": 1.8,
+   "dur": 0.51,
+   "midi": 64,
+   "name": "E4"
+  },
+  {
+   "start": 1.8,
+   "dur": 0.51,
+   "midi": 67,
+   "name": "G4"
+  }
+ ],
+ "drums": true,
+ "duration": 4.31
+}

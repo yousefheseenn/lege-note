@@ -1,0 +1,104 @@
+{
+ "file": "mono_fast_140.wav",
+ "bpm": 140,
+ "notes": [
+  {
+   "start": 0.0,
+   "dur": 0.193,
+   "midi": 69,
+   "name": "A4"
+  },
+  {
+   "start": 0.214,
+   "dur": 0.193,
+   "midi": 72,
+   "name": "C5"
+  },
+  {
+   "start": 0.429,
+   "dur": 0.193,
+   "midi": 76,
+   "name": "E5"
+  },
+  {
+   "start": 0.643,
+   "dur": 0.193,
+   "midi": 72,
+   "name": "C5"
+  },
+  {
+   "start": 0.857,
+   "dur": 0.193,
+   "midi": 69,
+   "name": "A4"
+  },
+  {
+   "start": 1.071,
+   "dur": 0.193,
+   "midi": 67,
+   "name": "G4"
+  },
+  {
+   "start": 1.286,
+   "dur": 0.193,
+   "midi": 64,
+   "name": "E4"
+  },
+  {
+   "start": 1.5,
+   "dur": 0.193,
+   "midi": 67,
+   "name": "G4"
+  },
+  {
+   "start": 1.714,
+   "dur": 0.193,
+   "midi": 65,
+   "name": "F4"
+  },
+  {
+   "start": 1.929,
+   "dur": 0.193,
+   "midi": 69,
+   "name": "A4"
+  },
+  {
+   "start": 2.143,
+   "dur": 0.193,
+   "midi": 72,
+   "name": "C5"
+  },
+  {
+   "start": 2.357,
+   "dur": 0.193,
+   "midi": 69,
+   "name": "A4"
+  },
+  {
+   "start": 2.571,
+   "dur": 0.193,
+   "midi": 64,
+   "name": "E4"
+  },
+  {
+   "start": 2.786,
+   "dur": 0.193,
+   "midi": 67,
+   "name": "G4"
+  },
+  {
+   "start": 3.0,
+   "dur": 0.193,
+   "midi": 71,
+   "name": "B4"
+  },
+  {
+   "start": 3.214,
+   "dur": 0.193,
+   "midi": 74,
+   "name": "D5"
+  }
+ ],
+ "drums": false,
+ "duration": 5.407
+}

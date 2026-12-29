@@ -1,0 +1,140 @@
+[
+ {
+  "case": "mono_scale_120",
+  "mode": "mono",
+  "bpmTruth": 120,
+  "bpmDetected": 120.1,
+  "bpmErr": 0.1,
+  "key": "C major",
+  "keyScore": 0.88,
+  "notes": "8/8",
+  "extra": 0,
+  "detected": 8,
+  "ms": 71,
+  "firstNotes": [
+   "C4@0",
+   "D4@0.481",
+   "E4@0.98",
+   "F4@1.479",
+   "G4@1.978",
+   "A4@2.481",
+   "B4@2.983",
+   "C5@3.479"
+  ]
+ },
+ {
+  "case": "mono_scale_120",
+  "mode": "poly",
+  "bpmTruth": 120,
+  "bpmDetected": 120.1,
+  "bpmErr": 0.1,
+  "key": "C major",
+  "keyScore": 0.88,
+  "notes": "8/8",
+  "extra": 0,
+  "detected": 8,
+  "ms": 77,
+  "firstNotes": [
+   "C4@0",
+   "D4@0.481",
+   "E4@0.98",
+   "F4@1.479",
+   "G4@1.978",
+   "A4@2.481",
+   "B4@2.983",
+   "C5@3.479"
+  ]
+ },
+ {
+  "case": "poly_chords_100",
+  "mode": "poly",
+  "bpmTruth": 100,
+  "bpmDetected": 99.8,
+  "bpmErr": -0.2,
+  "key": "C major",
+  "keyScore": 0.94,
+  "notes": "12/12",
+  "extra": 1,
+  "detected": 13,
+  "ms": 60,
+  "firstNotes": [
+   "C4@0.019",
+   "E4@0.019",
+   "G4@0.019",
+   "A4@0.576",
+   "F4@0.576",
+   "C5@0.576",
+   "G4@1.183",
+   "B4@1.183"
+  ]
+ },
+ {
+  "case": "poly_chords_100",
+  "mode": "mono",
+  "bpmTruth": 100,
+  "bpmDetected": 99.8,
+  "bpmErr": -0.2,
+  "key": "C major",
+  "keyScore": 0.94,
+  "notes": "0/12",
+  "extra": 11,
+  "detected": 11,
+  "ms": 36,
+  "firstNotes": [
+   "C3@0.019",
+   "C4@0.153",
+   "F2@0.576",
+   "F3@0.576",
+   "F4@0.838",
+   "G2@1.183",
+   "G3@1.183",
+   "G4@1.41"
+  ]
+ },
+ {
+  "case": "mono_fast_140",
+  "mode": "mono",
+  "bpmTruth": 140,
+  "bpmDetected": 140.1,
+  "bpmErr": 0.1,
+  "key": "A minor",
+  "keyScore": 0.84,
+  "notes": "16/16",
+  "extra": 0,
+  "detected": 16,
+  "ms": 34,
+  "firstNotes": [
+   "A4@0",
+   "C5@0.193",
+   "E5@0.408",
+   "C5@0.623",
+   "A4@0.838",
+   "G4@1.05",
+   "E4@1.264",
+   "G4@1.479"
+  ]
+ },
+ {
+  "case": "mono_fast_140",
+  "mode": "poly",
+  "bpmTruth": 140,
+  "bpmDetected": 140.1,
+  "bpmErr": 0.1,
+  "key": "A minor",
+  "keyScore": 0.84,
+  "notes": "16/16",
+  "extra": 0,
+  "detected": 16,
+  "ms": 27,
+  "firstNotes": [
+   "A4@0",
+   "C5@0.193",
+   "E5@0.408",
+   "C5@0.623",
+   "A4@0.838",
+   "G4@1.05",
+   "E4@1.264",
+   "G4@1.479"
+  ]
+ }
+]

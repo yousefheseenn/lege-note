@@ -1,0 +1,56 @@
+{
+ "file": "mono_scale_120.wav",
+ "bpm": 120,
+ "notes": [
+  {
+   "start": 0.0,
+   "dur": 0.45,
+   "midi": 60,
+   "name": "C4"
+  },
+  {
+   "start": 0.5,
+   "dur": 0.45,
+   "midi": 62,
+   "name": "D4"
+  },
+  {
+   "start": 1.0,
+   "dur": 0.45,
+   "midi": 64,
+   "name": "E4"
+  },
+  {
+   "start": 1.5,
+   "dur": 0.45,
+   "midi": 65,
+   "name": "F4"
+  },
+  {
+   "start": 2.0,
+   "dur": 0.45,
+   "midi": 67,
+   "name": "G4"
+  },
+  {
+   "start": 2.5,
+   "dur": 0.45,
+   "midi": 69,
+   "name": "A4"
+  },
+  {
+   "start": 3.0,
+   "dur": 0.45,
+   "midi": 71,
+   "name": "B4"
+  },
+  {
+   "start": 3.5,
+   "dur": 0.45,
+   "midi": 72,
+   "name": "C5"
+  }
+ ],
+ "drums": false,
+ "duration": 5.95
+}

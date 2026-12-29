@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lege Note — نوتة و BPM من أي صوت</title>
+<meta name="description" content="ارفع أي ملف صوتي أو سجّل من المايك، و الأداة تطلعلك الـBPM و المفتاح و نوتات البيانو على بيانو رول. كل التحليل على جهازك.">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><rect x="3" y="6" width="4" height="20" rx="2" fill="currentColor"/><rect x="10" y="10" width="4" height="16" rx="2" fill="currentColor" opacity=".75"/><rect x="17" y="4" width="4" height="22" rx="2" fill="currentColor" opacity=".55"/><rect x="24" y="12" width="4" height="14" rx="2" fill="currentColor" opacity=".4"/></svg>
+    </span>
+    <span>Lege Note</span>
+  </div>
+  <div class="chips">
+    <span class="chip" id="offlineChip">أوفلاين</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="stat-card bpm-card">
+      <div class="stat-label">BPM</div>
+      <div class="bpm" id="bpmValue">—</div>
+      <div class="stat-sub" id="bpmSub">مفيش تحليل لسه</div>
+    </div>
+    <div class="stat-card key-card">
+      <div class="stat-label">المفتاح</div>
+      <div class="key" id="keyValue">—</div>
+      <div class="stat-sub" id="keySub">—</div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button class="btn primary" id="pickBtn" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 20h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      اختار ملف
+    </button>
+    <button class="btn" id="recBtn" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>
+      <span id="recLabel">سجّل</span>
+    </button>
+    <button class="btn ghost" id="demoBtn" type="button">جرّب مثال</button>
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm" hidden>
+  </section>
+
+  <section class="mode-row">
+    <div class="seg" role="group" aria-label="طريقة الكشف">
+      <button class="seg-btn active" data-mode="poly" type="button">متعدد الأصوات</button>
+      <button class="seg-btn" data-mode="mono" type="button">لحن واحد</button>
+    </div>
+    <p class="hint" id="modeHint">متعدد الأصوات: بيطلع كذا نوتة مع بعض (كوردات). تقريبي.</p>
+  </section>
+
+  <section class="progress" id="progressWrap" hidden>
+    <div class="bar"><i id="progressBar"></i></div>
+    <span id="progressText">بيفك الملف…</span>
+  </section>
+
+  <section class="player" id="playerCard" hidden>
+    <div class="track-line">
+      <div class="track-name" id="trackName">—</div>
+      <div class="time"><span id="curTime">0:00</span> / <span id="durTime">0:00</span></div>
+    </div>
+    <canvas id="roll" height="260"></canvas>
+    <div class="transport">
+      <button class="icon-btn" id="playBtn" type="button" aria-label="تشغيل">
+        <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+      </button>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="الوقت">
+      <div class="zoom">
+        <button class="mini" data-zoom="fit" type="button">الكل</button>
+        <button class="mini active" data-zoom="4" type="button">4ث</button>
+        <button class="mini" data-zoom="8" type="button">8ث</button>
+      </div>
+    </div>
+    <div class="under">
+      <button class="btn tiny" id="synthBtn" type="button">اسمع النوتات</button>
+      <button class="btn tiny" id="csvBtn" type="button">CSV</button>
+      <button class="btn tiny" id="midiBtn" type="button">MIDI</button>
+    </div>
+  </section>
+
+  <section class="stats" id="statsRow" hidden>
+    <div class="stat"><b id="statNotes">0</b><span>نوتة</span></div>
+    <div class="stat"><b id="statPitches">0</b><span>نغمة مختلفة</span></div>
+    <div class="stat"><b id="statLen">0:00</b><span>مدة</span></div>
+  </section>
+
+  <section class="notes" id="notesCard" hidden>
+    <div class="notes-head"><span>النوتات</span><span class="muted" id="notesCount"></span></div>
+    <div class="notes-list" id="notesList"></div>
+  </section>
+
+  <section class="limits">
+    <h2>الحقيقة عن الدقة</h2>
+    <ul>
+      <li>جرّبنا الأداة على ٣ ملفات صوتية معروفين بالظبط: ٣٦ نوتة و ٣ إيقاعات. <b>طلّعت ٣٦ من ٣٦ نوتة صح</b> (مع نوتة زيادة واحدة في ملف الكوردات)، و الـBPM طلع 120.1 و 140.1 و 99.8 بدل 120 و 140 و 100، و المفاتيح طلعت مظبوطة.</li>
+      <li><b>لحن واحد</b> أدق وضع: للحن أو الغناء لوحده. لو حطيت فيه كوردات هيطلع خط واحد بس.</li>
+      <li><b>متعدد الأصوات</b> بيطلع الكوردات كويس لما الصوت نضيف، لكن الطبول و المكسات المزدحمة بتزوّد نوتات غلط. ده تقريبي بطبعه.</li>
+      <li>الـBPM ممكن يطلع نصه أو ضعفه لو الإيقاع مش واضح، و المفتاح بيغلط أكتر في المقاطع القصيرة.</li>
+      <li>التحليل كله بيحصل على جهازك، مفيش رفع لأي سيرفر.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <span>Lege Note</span>
+  <span class="muted">التحليل على جهازك · يشتغل أوفلاين بعد أول فتحة</span>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="analysis.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

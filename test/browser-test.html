@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Lege Note — اختبار في المتصفح</title>
+<style>
+  body { background:#0a0a12; color:#e8e8f0; font-family: ui-monospace, Menlo, monospace; font-size:13px; padding:16px; }
+  pre { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>Lege Note — browser E2E</h1>
+<pre id="out">running…</pre>
+<script>window.onerror=function(m,s,l,c,e){document.getElementById('out').textContent='JSERROR: '+m+' @'+l;};</script>
+<script src="../analysis.js"></script>
+<script>
+function score(truth, detected) {
+  var used = {};
+  var correct = 0;
+  var missed = [];
+  for (var t = 0; t < truth.length; t++) {
+    var hit = -1;
+    for (var i = 0; i < detected.length; i++) {
+      if (used[i]) continue;
+      if (detected[i].midi === truth[t].midi && Math.abs(detected[i].start - truth[t].start) <= 0.12) { hit = i; break; }
+    }
+    if (hit >= 0) { used[hit] = 1; correct++; } else { missed.push(truth[t].name + '@' + truth[t].start); }
+  }
+  var extra = detected.length - Object.keys(used).length;
+  return { correct: correct, truth: truth.length, detected: detected.length, extra: extra, missed: missed };
+}
+
+async function run() {
+  var cases = ['mono_scale_120', 'poly_chords_100', 'mono_fast_140'];
+  var ac = new OfflineAudioContext(1, 1024, 44100);
+  var out = [];
+  for (var c = 0; c < cases.length; c++) {
+    var name = cases[c];
+    var ab = await (await fetch(name + '.wav')).arrayBuffer();
+    var buf = await ac.decodeAudioData(ab);
+    var truth = await (await fetch(name + '.json')).json();
+    var chans = [];
+    for (var ch = 0; ch < buf.numberOfChannels; ch++) chans.push(buf.getChannelData(ch));
+    var mono = LegeNote.mixToMono(chans);
+    var modes = name.indexOf('mono') === 0 ? ['mono', 'poly'] : ['poly', 'mono'];
+    for (var m = 0; m < modes.length; m++) {
+      var t0 = performance.now();
+      var res = LegeNote.analyze(mono, buf.sampleRate, { mode: modes[m] });
+      var ms = Math.round(performance.now() - t0);
+      var s = score(truth.notes, res.notes);
+      out.push({
+        case: name, mode: modes[m],
+        bpmTruth: truth.bpm, bpmDetected: res.bpm,
+        key: res.key.name,
+        notesCorrect: s.correct + '/' + s.truth,
+        extra: s.extra, detected: s.detected,
+        missed: s.missed, ms: ms
+      });
+    }
+  }
+  document.getElementById('out').textContent = JSON.stringify(out, null, 1);
+  window.__done = true;
+  try { await fetch('/__result', { method: 'POST', body: JSON.stringify(out, null, 1) }); } catch (e) {}
+}
+run().catch(async function (e) {
+  document.getElementById('out').textContent = 'ERROR: ' + (e && e.stack || e);
+  window.__done = true;
+  try { await fetch('/__result', { method: 'POST', body: 'ERROR: ' + (e && e.stack || e) }); } catch (err) {}
+});
+</script>
+</body>
+</html>

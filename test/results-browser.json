@@ -1,0 +1,87 @@
+[
+ {
+  "case": "mono_scale_120",
+  "mode": "mono",
+  "bpmTruth": 120,
+  "bpmDetected": 120.1,
+  "key": "C major",
+  "notesCorrect": "8/8",
+  "extra": 0,
+  "detected": 8,
+  "missed": [],
+  "ms": 85
+ },
+ {
+  "case": "mono_scale_120",
+  "mode": "poly",
+  "bpmTruth": 120,
+  "bpmDetected": 120.1,
+  "key": "C major",
+  "notesCorrect": "8/8",
+  "extra": 0,
+  "detected": 8,
+  "missed": [],
+  "ms": 75
+ },
+ {
+  "case": "poly_chords_100",
+  "mode": "poly",
+  "bpmTruth": 100,
+  "bpmDetected": 99.8,
+  "key": "C major",
+  "notesCorrect": "12/12",
+  "extra": 1,
+  "detected": 13,
+  "missed": [],
+  "ms": 54
+ },
+ {
+  "case": "poly_chords_100",
+  "mode": "mono",
+  "bpmTruth": 100,
+  "bpmDetected": 99.8,
+  "key": "C major",
+  "notesCorrect": "0/12",
+  "extra": 11,
+  "detected": 11,
+  "missed": [
+   "C4@0",
+   "E4@0",
+   "G4@0",
+   "A4@0.6",
+   "C5@0.6",
+   "F4@0.6",
+   "B4@1.2",
+   "D5@1.2",
+   "G4@1.2",
+   "C4@1.8",
+   "E4@1.8",
+   "G4@1.8"
+  ],
+  "ms": 51
+ },
+ {
+  "case": "mono_fast_140",
+  "mode": "mono",
+  "bpmTruth": 140,
+  "bpmDetected": 140.1,
+  "key": "A minor",
+  "notesCorrect": "16/16",
+  "extra": 0,
+  "detected": 16,
+  "missed": [],
+  "ms": 35
+ },
+ {
+  "case": "mono_fast_140",
+  "mode": "poly",
+  "bpmTruth": 140,
+  "bpmDetected": 140.1,
+  "key": "A minor",
+  "notesCorrect": "16/16",
+  "extra": 0,
+  "detected": 16,
+  "missed": [],
+  "ms": 30
+ }
+]
