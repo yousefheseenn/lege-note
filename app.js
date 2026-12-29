@@ -38,9 +38,9 @@
   function toast(msg, ms) {
     var el = $('toast');
     el.textContent = msg;
-    el.hidden = false;
+    setHidden(el, false);
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.hidden = true; }, ms || 3200);
+    toastTimer = setTimeout(function () { setHidden(el, true); }, ms || 3200);
   }
 
   function fmtTime(sec) {
@@ -50,8 +50,14 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
 
+  function setHidden(el, on) {
+    if (!el) return;
+    el.hidden = !!on;
+    el.style.display = on ? 'none' : '';
+  }
+
   function showProgress(on, text, value) {
-    $('progressWrap').hidden = !on;
+    setHidden($('progressWrap'), !on);
     if (text) $('progressText').textContent = text;
     if (typeof value === 'number') $('progressBar').style.width = Math.round(value * 100) + '%';
   }
@@ -103,7 +109,7 @@
 
     $('trackName').textContent = state.fileName;
     $('durTime').textContent = fmtTime(buffer.duration);
-    $('playerCard').hidden = false;
+    setHidden($('playerCard'), false);
   }
 
   function finishAnalysis(result) {
@@ -138,10 +144,10 @@
     $('statNotes').textContent = notes.length;
     $('statPitches').textContent = Object.keys(pitches).length;
     $('statLen').textContent = fmtTime(result.duration);
-    $('statsRow').hidden = false;
+    setHidden($('statsRow'), false);
 
     renderNotesList(notes);
-    $('notesCard').hidden = notes.length === 0;
+    setHidden($('notesCard'), notes.length === 0);
     $('notesCount').textContent = notes.length + ' نوتة';
 
     $('csvBtn').disabled = !notes.length;
