@@ -420,6 +420,13 @@ input[type="range"]::-moz-range-thumb {
   font-variant-numeric: tabular-nums;
 }
 
+.note-row.note-head {
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  padding-bottom: 2px;
+}
+
 .note-row b { font-weight: 700; }
 .note-row span { color: var(--muted); direction: ltr; text-align: left; }
 

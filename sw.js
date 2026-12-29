@@ -1,11 +1,11 @@
 /* Lege Note — أوفلاين */
-var CACHE = 'lege-note-v6';
+var CACHE = 'lege-note-v7';
 var ASSETS = [
   './',
   './index.html',
-  './styles.css?v=6',
-  './app.js?v=6',
-  './analysis.js?v=6',
+  './styles.css?v=7',
+  './app.js?v=7',
+  './analysis.js?v=7',
   './worker.js',
   './manifest.webmanifest',
   './icon.svg',
