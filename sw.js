@@ -1,5 +1,5 @@
 /* Lege Note — أوفلاين */
-var CACHE = 'lege-note-v3';
+var CACHE = 'lege-note-v4';
 var ASSETS = [
   './',
   './index.html',
